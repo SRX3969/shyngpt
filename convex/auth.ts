@@ -1,11 +1,7 @@
 import { setupConvexAuth } from '@convex-dev/auth/server';
 import { setupUsernamePassword } from '@convex-dev/auth/methods/username-password/server';
 import { setupGoogle } from '@convex-dev/auth/methods/google/server';
-import { anyApi } from 'convex/server';
-
-// Using anyApi/components placeholder until `npx convex dev` generates `_generated/api`
-const components = anyApi as any;
-const internal = anyApi as any;
+import { components, internal } from './_generated/api';
 
 const auth = setupConvexAuth({ component: components.auth });
 export const { signOut, refreshSession, isAuthenticated } = auth;
