@@ -1,0 +1,205 @@
+:root {
+  color-scheme: dark light;
+
+  /* Crisp Daylight Light & Glass Iris Obsidian Dark Palette */
+  --bg-primary-light: #F8F9FC;
+  --bg-primary-dark: #0E0E0E;
+  --surface-sidebar-light: #EFF1F6;
+  --surface-sidebar-dark: #121214;
+  --surface-card-light: #FFFFFF;
+  --surface-card-dark: #151515;
+  --surface-muted-light: #E8EBF2;
+  --surface-muted-dark: #19191D;
+  --surface-hover-light: #DFE3EC;
+  --surface-hover-dark: #1F1F25;
+  --surface-elevated-dark: #1D1D1D;
+
+  --border-subtle-light: #DDE1EC;
+  --border-subtle-dark: rgba(255, 255, 255, 0.08);
+  --border-strong-light: #BCC3D4;
+  --border-strong-dark: rgba(255, 255, 255, 0.16);
+
+  --ink-primary-light: #0F131A;
+  --ink-primary-dark: #FFFFFF;
+  --ink-secondary-light: #404656;
+  --ink-secondary-dark: #8C8C8C;
+  --ink-muted-light: #636A7B;
+  --ink-muted-dark: #6E6E6E;
+
+  /* Primary Interactive Accent (Electric Blue -> Violet) */
+  --accent-light: #2563EB;
+  --accent-dark: #2F6BFF;
+  --accent-violet-light: #5A4CF5;
+  --accent-violet-dark: #5A4CF5;
+  --accent-indigo: #4B5BFF;
+  --accent-text-light: #1D4ED8;
+  --accent-text-dark: #7AA7FF;
+  --accent-ink-light: #FFFFFF;
+  --accent-ink-dark: #FFFFFF;
+
+  /* Verified Proof Accent (Cool Cyan-Teal) */
+  --proof-bg-light: #ECFEFF;
+  --proof-bg-dark: rgba(47, 107, 255, 0.12);
+  --proof-border-light: #67E8F9;
+  --proof-border-dark: rgba(90, 140, 255, 0.42);
+  --proof-ink-light: #0E7490;
+  --proof-ink-dark: #93C5FD;
+
+  /* High-Readability Bold Highlight (Cool Blue-Violet, no warm yellow) */
+  --bold-ink-light: #0B0F19;
+  --bold-ink-dark: #FFFFFF;
+  --bold-tint-light: rgba(47, 107, 255, 0.11);
+  --bold-tint-dark: rgba(47, 107, 255, 0.18);
+
+  /* Semantic Danger */
+  --danger-light: #DC2626;
+  --danger-dark: #F87171;
+  --danger-bg-light: #FEF2F2;
+  --danger-bg-dark: rgba(239, 68, 68, 0.12);
+  --danger-border-light: #FCA5A5;
+  --danger-border-dark: rgba(248, 113, 113, 0.35);
+  --danger-ink-light: #991B1B;
+  --danger-ink-dark: #FCA5A5;
+
+  /* Resolved tokens — light default, overridden by dark media or data-theme */
+  --color-bg-primary: var(--bg-primary-light);
+  --color-surface-sidebar: var(--surface-sidebar-light);
+  --color-surface-card: var(--surface-card-light);
+  --color-surface-muted: var(--surface-muted-light);
+  --color-surface-hover: var(--surface-hover-light);
+  --color-surface-active: #FFFFFF;
+  --color-border-subtle: var(--border-subtle-light);
+  --color-border-strong: var(--border-strong-light);
+  --color-text-primary: var(--ink-primary-light);
+  --color-text-secondary: var(--ink-secondary-light);
+  --color-text-muted: var(--ink-muted-light);
+  --color-accent: var(--accent-light);
+  --color-accent-violet: var(--accent-violet-light);
+  --color-accent-text: var(--accent-text-light);
+  --color-accent-ink: var(--accent-ink-light);
+  --color-proof-bg: var(--proof-bg-light);
+  --color-proof-border: var(--proof-border-light);
+  --color-proof-ink: var(--proof-ink-light);
+  --color-bold-ink: var(--bold-ink-light);
+  --color-bold-tint: var(--bold-tint-light);
+  --color-danger: var(--danger-light);
+  --color-danger-bg: var(--danger-bg-light);
+  --color-danger-border: var(--danger-border-light);
+  --color-danger-ink: var(--danger-ink-light);
+  --color-accent-tint: color-mix(in srgb, var(--color-accent) 14%, var(--color-bg-primary));
+  --color-accent-tint-strong: color-mix(in srgb, var(--color-accent) 24%, var(--color-bg-primary));
+  --color-glass: rgba(255, 255, 255, 0.72);
+  --color-glass-border: rgba(15, 19, 26, 0.08);
+
+  /* Typography */
+  --font-family-sans: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 15.5px;
+  --text-lg: 18px;
+  --text-xl: 28px;
+
+  --font-regular: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  --leading-tight: 1.25;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.7;
+
+  /* Spacing (4px base scale) */
+  --space-1: 1px;
+  --space-2: 2px;
+  --space-3: 3px;
+  --space-4: 4px;
+  --space-5: 6px;
+  --space-6: 8px;
+  --space-7: 10px;
+  --space-8: 12px;
+  --space-9: 16px;
+  --space-10: 20px;
+  --space-11: 24px;
+  --sidebar-width: 268px;
+  --rail-width: 56px;
+
+  /* Shapes */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Motion */
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: opacity 0.16s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.16s cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 0.16s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.16s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.18s var(--ease-out-quint);
+
+  accent-color: var(--color-accent);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg-primary: var(--bg-primary-dark);
+  --color-surface-sidebar: var(--surface-sidebar-dark);
+  --color-surface-card: var(--surface-card-dark);
+  --color-surface-muted: var(--surface-muted-dark);
+  --color-surface-hover: var(--surface-hover-dark);
+  --color-surface-active: var(--surface-elevated-dark);
+  --color-border-subtle: var(--border-subtle-dark);
+  --color-border-strong: var(--border-strong-dark);
+  --color-text-primary: var(--ink-primary-dark);
+  --color-text-secondary: var(--ink-secondary-dark);
+  --color-text-muted: var(--ink-muted-dark);
+  --color-accent: var(--accent-dark);
+  --color-accent-violet: var(--accent-violet-dark);
+  --color-accent-text: var(--accent-text-dark);
+  --color-accent-ink: var(--accent-ink-dark);
+  --color-proof-bg: var(--proof-bg-dark);
+  --color-proof-border: var(--proof-border-dark);
+  --color-proof-ink: var(--proof-ink-dark);
+  --color-bold-ink: var(--bold-ink-dark);
+  --color-bold-tint: var(--bold-tint-dark);
+  --color-danger: var(--danger-dark);
+  --color-danger-bg: var(--danger-bg-dark);
+  --color-danger-border: var(--danger-border-dark);
+  --color-danger-ink: var(--danger-ink-dark);
+  --color-glass: rgba(21, 21, 24, 0.72);
+  --color-glass-border: rgba(255, 255, 255, 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-bg-primary: var(--bg-primary-dark);
+    --color-surface-sidebar: var(--surface-sidebar-dark);
+    --color-surface-card: var(--surface-card-dark);
+    --color-surface-muted: var(--surface-muted-dark);
+    --color-surface-hover: var(--surface-hover-dark);
+    --color-surface-active: var(--surface-elevated-dark);
+    --color-border-subtle: var(--border-subtle-dark);
+    --color-border-strong: var(--border-strong-dark);
+    --color-text-primary: var(--ink-primary-dark);
+    --color-text-secondary: var(--ink-secondary-dark);
+    --color-text-muted: var(--ink-muted-dark);
+    --color-accent: var(--accent-dark);
+    --color-accent-violet: var(--accent-violet-dark);
+    --color-accent-text: var(--accent-text-dark);
+    --color-accent-ink: var(--accent-ink-dark);
+    --color-proof-bg: var(--proof-bg-dark);
+    --color-proof-border: var(--proof-border-dark);
+    --color-proof-ink: var(--proof-ink-dark);
+    --color-bold-ink: var(--bold-ink-dark);
+    --color-bold-tint: var(--bold-tint-dark);
+    --color-danger: var(--danger-dark);
+    --color-danger-bg: var(--danger-bg-dark);
+    --color-danger-border: var(--danger-border-dark);
+    --color-danger-ink: var(--danger-ink-dark);
+    --color-glass: rgba(21, 21, 24, 0.72);
+    --color-glass-border: rgba(255, 255, 255, 0.1);
+  }
+}
