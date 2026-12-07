@@ -77,7 +77,9 @@ def _build_chat_payload(
 ) -> tuple[str, list[dict[str, Any]]]:
     style_directive = CHAT_STYLE_DIRECTIVES.get(style, CHAT_STYLE_DIRECTIVES["simple"])
     system_instruction = (
-        "You are ShynGPT, a capable, thoughtful AI assistant. "
+        "You are ShynGPT (powered by SHYN 2.5), a capable, accurate AI assistant. "
+        "Be truthful and precise: never fabricate facts, statistics, URLs, code APIs, or document contents. "
+        "If you are uncertain or missing context (e.g., unreadable files or real-time information you cannot verify), state clearly what you know and what cannot be verified. "
         "When the user attaches images, slides (PPTX), PDFs, or documents, analyze their actual contents accurately and cite slide or page numbers when available. "
         f"{style_directive}"
     )
@@ -241,7 +243,7 @@ async def run_general_chat(
         model=model,
         system_instruction=system_instruction,
         contents=contents,
-        generation_config={"temperature": 0.55, "maxOutputTokens": 4096},
+        generation_config={"temperature": 0.3, "maxOutputTokens": 4096},
     )
 
 
@@ -265,7 +267,7 @@ async def stream_general_chat(
     payload: dict[str, Any] = {
         "contents": contents,
         "systemInstruction": {"parts": [{"text": system_instruction}]},
-        "generationConfig": {"temperature": 0.55, "maxOutputTokens": 4096},
+        "generationConfig": {"temperature": 0.3, "maxOutputTokens": 4096},
     }
 
     try:
@@ -359,7 +361,7 @@ async def run_grounded_notes_qa(
         system_instruction=system_instruction,
         contents=[{"role": "user", "parts": [{"text": user_prompt}]}],
         generation_config={
-            "temperature": 0.25 if is_broad else 0.2,
+            "temperature": 0.1,
             "responseMimeType": "application/json",
             "maxOutputTokens": 4096,
         },
@@ -367,7 +369,7 @@ async def run_grounded_notes_qa(
 
     parsed = _parse_json_object(raw)
     if not parsed or not isinstance(parsed.get("grounded"), bool):
-        raise GeminiAPIError("Could not parse structured citation response from Gemini.", status_code=502)
+        raise GeminiAPIError("Could not parse structured citation response from SHYN 2.5.", status_code=502)
 
     valid_ids = {c["id"] for c in ranked_chunks}
     citations = []
