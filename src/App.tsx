@@ -54,9 +54,9 @@ function createId(prefix: string): string {
 }
 
 const MODEL_LABELS: Record<GeminiModelId, string> = {
-  'gemini-2.5-flash': '2.5 Flash',
-  'gemini-2.5-flash-lite': '2.5 Flash-Lite',
-  'gemini-2.0-flash': '2.0 Flash',
+  'gemini-2.5-flash': 'SHYN 2.5',
+  'gemini-2.5-flash-lite': 'SHYN 2.5 Lite',
+  'gemini-2.0-flash': 'SHYN 2.0',
 };
 
 export function App() {
@@ -1158,8 +1158,8 @@ export function App() {
               onClick={() => setSettingsOpen(true)}
               title={
                 hasServerKey || settings.apiKey.trim()
-                  ? 'Gemini API connected — click to configure'
-                  : 'Local fallback mode — click to add Gemini API key'
+                  ? 'SHYN 2.5 connected'
+                  : 'Local fallback mode'
               }
             >
               <span

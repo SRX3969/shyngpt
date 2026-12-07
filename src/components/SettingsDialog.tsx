@@ -4,8 +4,6 @@ import {
   Cpu,
   Database,
   Download,
-  Eye,
-  EyeOff,
   Monitor,
   Moon,
   SlidersHorizontal,
@@ -36,18 +34,18 @@ interface SettingsDialogProps {
 const MODEL_OPTIONS: { id: GeminiModelId; name: string; desc: string; badge?: string }[] = [
   {
     id: 'gemini-2.5-flash',
-    name: 'Gemini 2.5 Flash',
+    name: 'SHYN 2.5',
     desc: 'Best balance of speed, reasoning, vision, and document synthesis.',
     badge: 'Recommended',
   },
   {
     id: 'gemini-2.5-flash-lite',
-    name: 'Gemini 2.5 Flash-Lite',
+    name: 'SHYN 2.5 Lite',
     desc: 'Fastest lightweight replies for quick study checks and high volume.',
   },
   {
     id: 'gemini-2.0-flash',
-    name: 'Gemini 2.0 Flash',
+    name: 'SHYN 2.0',
     desc: 'Stable multimodal workhorse for general chat and slides.',
   },
 ];
@@ -87,11 +85,8 @@ export function SettingsDialog({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [activeTab, setActiveTab] = useState<SettingsTab>('general');
   const [draft, setDraft] = useState<AppSettings>(settings);
-  const [showKey, setShowKey] = useState(false);
   const [confirmClear, setConfirmClear] = useState(false);
   const [confirmResetNotes, setConfirmResetNotes] = useState(false);
-  const [keyStatus, setKeyStatus] = useState<{ kind: 'ok' | 'err'; msg: string } | null>(null);
-  const [testingKey, setTestingKey] = useState(false);
   const [systemScheme, setSystemScheme] = useState<'light' | 'dark'>(() =>
     typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches
       ? 'dark'
@@ -110,7 +105,6 @@ export function SettingsDialog({
       setDraft(settings);
       setConfirmClear(false);
       setConfirmResetNotes(false);
-      setKeyStatus(null);
     }
   }, [settings, open]);
 
@@ -151,36 +145,12 @@ export function SettingsDialog({
     onSave(next);
   };
 
-  const handleTestKey = async () => {
-    setTestingKey(true);
-    setKeyStatus(null);
-    try {
-      const headers: Record<string, string> = {};
-      if (draft.apiKey.trim()) {
-        headers['x-gemini-api-key'] = draft.apiKey.trim();
-      }
-      const res = await fetch('/api/test-key', { method: 'POST', headers });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || 'Invalid API key');
-      }
-      setKeyStatus({ kind: 'ok', msg: 'Connection verified — ready to stream.' });
-    } catch (err) {
-      setKeyStatus({
-        kind: 'err',
-        msg: err instanceof Error ? err.message : 'Could not verify key.',
-      });
-    } finally {
-      setTestingKey(false);
-    }
-  };
-
   const tabBtnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const tabs: { id: SettingsTab; label: string; icon: React.ReactNode }[] = [
     { id: 'general', label: 'General', icon: <SlidersHorizontal size={15} /> },
     { id: 'personalization', label: 'Personalization', icon: <Sparkles size={15} /> },
-    { id: 'models', label: 'Models & API', icon: <Cpu size={15} /> },
+    { id: 'models', label: 'Models', icon: <Cpu size={15} /> },
     { id: 'data', label: 'Data controls', icon: <Database size={15} /> },
   ];
 
@@ -202,7 +172,7 @@ export function SettingsDialog({
     }
   };
 
-  const hasConfiguredKey = Boolean(draft.apiKey.trim()) || hasServerKey;
+  void hasServerKey;
 
   return (
     <dialog
@@ -414,71 +384,6 @@ export function SettingsDialog({
                       </button>
                     ))}
                   </div>
-                </div>
-
-                <div className="field-group">
-                  <div className="msg-meta-row">
-                    <label htmlFor="gemini-key-input">Gemini API key</label>
-                    <span className={`key-status-pill ${hasConfiguredKey ? 'ready' : ''}`}>
-                      {draft.apiKey.trim()
-                        ? 'Saved in browser'
-                        : hasServerKey
-                          ? 'Configured on server'
-                          : 'Not configured'}
-                    </span>
-                  </div>
-                  <div className="key-input-row">
-                    <input
-                      id="gemini-key-input"
-                      type={showKey ? 'text' : 'password'}
-                      className="field-input"
-                      value={draft.apiKey}
-                      onChange={(e) => {
-                        setKeyStatus(null);
-                        updateDraft({ apiKey: e.target.value });
-                      }}
-                      placeholder={
-                        hasServerKey
-                          ? 'Using server .env.local key (paste here to override)'
-                          : 'Paste your Gemini API key (AIza...)'
-                      }
-                      autoComplete="off"
-                    />
-                    <button
-                      type="button"
-                      className="outline-btn"
-                      onClick={() => setShowKey((s) => !s)}
-                      aria-label={showKey ? 'Hide API key' : 'Show API key'}
-                    >
-                      {showKey ? <EyeOff size={14} /> : <Eye size={14} />}
-                    </button>
-                    <button
-                      type="button"
-                      className="outline-btn"
-                      disabled={testingKey || !hasConfiguredKey}
-                      onClick={handleTestKey}
-                    >
-                      {testingKey ? 'Testing...' : 'Test'}
-                    </button>
-                  </div>
-                  {keyStatus ? (
-                    <span
-                      className="field-help"
-                      style={{
-                        color:
-                          keyStatus.kind === 'ok'
-                            ? 'var(--color-accent-text)'
-                            : 'var(--color-danger)',
-                      }}
-                    >
-                      {keyStatus.msg}
-                    </span>
-                  ) : (
-                    <span className="field-help">
-                      Free key from Google AI Studio (aistudio.google.com/apikey). Stored locally on
-                      this device.
-                    </span>
-                  )}
                 </div>
               </div>
             ) : null}

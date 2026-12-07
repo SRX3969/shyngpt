@@ -232,7 +232,7 @@ async def chat(
     if not api_key:
         raise HTTPException(
             status_code=401,
-            detail="Add your Gemini API key in Settings → Models & API (or .env.local) to chat.",
+            detail="SHYN 2.5 is not configured on this server yet.",
         )
     if not body.messages:
         raise HTTPException(status_code=400, detail="Messages list is required.")
@@ -260,7 +260,7 @@ async def chat_stream(
     if not api_key:
         raise HTTPException(
             status_code=401,
-            detail="Add your Gemini API key in Settings → Models & API (or .env.local) to chat.",
+            detail="SHYN 2.5 is not configured on this server yet.",
         )
     if not body.messages:
         raise HTTPException(status_code=400, detail="Messages list is required.")
@@ -325,7 +325,7 @@ async def notes_proof(
             if not api_key:
                 raise HTTPException(
                     status_code=401,
-                    detail="Add a Gemini API key in Settings -> Models & API to use general AI outside your notes.",
+                    detail="SHYN 2.5 is not configured on this server yet.",
                 )
             answer = await run_general_chat(
                 api_key=api_key,

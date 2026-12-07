@@ -762,7 +762,7 @@ export function NotesProofView({
                                   disabled={isLoading}
                                   onClick={() => onAskDoubt(matchedQuestion, true)}
                                 >
-                                  Ask general Gemini anyway (ungrounded)
+                                  Ask general SHYN 2.5 anyway (ungrounded)
                                 </button>
                               </div>
                             </div>
