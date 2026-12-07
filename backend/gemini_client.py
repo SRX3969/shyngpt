@@ -12,6 +12,25 @@ import httpx
 GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 MAX_DOC_CHARS_PER_ATTACHMENT = 45000
 
+_HTTP_CLIENT: httpx.AsyncClient | None = None
+
+
+def _get_http_client() -> httpx.AsyncClient:
+    global _HTTP_CLIENT
+    if _HTTP_CLIENT is None or _HTTP_CLIENT.is_closed:
+        _HTTP_CLIENT = httpx.AsyncClient(
+            timeout=httpx.Timeout(60.0, read=120.0),
+            limits=httpx.Limits(max_connections=20, max_keepalive_connections=10),
+        )
+    return _HTTP_CLIENT
+
+
+def _with_fast_thinking(target_model: str, config: dict[str, Any]) -> dict[str, Any]:
+    """Disable unnecessary thinking overhead on 2.5 models for instant first-token latency."""
+    if target_model.startswith("gemini-2.5"):
+        return {**config, "thinkingConfig": {"thinkingBudget": 0}}
+    return config
+
 CHAT_STYLE_DIRECTIVES = {
     "simple": (
         "Respond clearly and naturally with well-structured Markdown (headings, lists, tables, and fenced code blocks with language tags when helpful). "
@@ -157,11 +176,11 @@ async def _call_gemini(
     if system_instruction:
         payload["systemInstruction"] = {"parts": [{"text": system_instruction}]}
     if generation_config:
-        payload["generationConfig"] = generation_config
+        payload["generationConfig"] = _with_fast_thinking(target_model, generation_config)
 
     try:
-        async with httpx.AsyncClient(timeout=60.0) as client:
-            response = await client.post(url, params={"key": api_key}, json=payload)
+        client = _get_http_client()
+        response = await client.post(url, params={"key": api_key}, json=payload)
     except httpx.TimeoutException as exc:
         raise GeminiAPIError("Gemini API request timed out. Please try again.", status_code=504) from exc
     except httpx.HTTPError as exc:
@@ -267,12 +286,15 @@ async def stream_general_chat(
     payload: dict[str, Any] = {
         "contents": contents,
         "systemInstruction": {"parts": [{"text": system_instruction}]},
-        "generationConfig": {"temperature": 0.3, "maxOutputTokens": 4096},
+        "generationConfig": _with_fast_thinking(
+            target_model,
+            {"temperature": 0.3, "maxOutputTokens": 4096},
+        ),
     }
 
     try:
-        async with httpx.AsyncClient(timeout=httpx.Timeout(60.0, read=120.0)) as client:
-            async with client.stream(
+        client = _get_http_client()
+        async with client.stream(
                 "POST",
                 url,
                 params={"key": api_key, "alt": "sse"},
