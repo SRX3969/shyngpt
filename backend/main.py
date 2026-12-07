@@ -14,23 +14,42 @@ from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from backend.file_parser import SUPPORTED_IMAGE_MIMES, extract_document_text
-from backend.gemini_client import (
-    GeminiAPIError,
-    generate_note_quiz,
-    run_general_chat,
-    run_grounded_notes_qa,
-    stream_general_chat,
-    verify_api_key,
-)
-from backend.retrieval import (
-    build_local_grounded_answer,
-    build_local_quiz,
-    chunk_note_content,
-    is_referential_followup,
-    sample_substantive_passages,
-    select_study_passages,
-)
+try:
+    from backend.file_parser import SUPPORTED_IMAGE_MIMES, extract_document_text
+    from backend.gemini_client import (
+        GeminiAPIError,
+        generate_note_quiz,
+        run_general_chat,
+        run_grounded_notes_qa,
+        stream_general_chat,
+        verify_api_key,
+    )
+    from backend.retrieval import (
+        build_local_grounded_answer,
+        build_local_quiz,
+        chunk_note_content,
+        is_referential_followup,
+        sample_substantive_passages,
+        select_study_passages,
+    )
+except ModuleNotFoundError:
+    from file_parser import SUPPORTED_IMAGE_MIMES, extract_document_text
+    from gemini_client import (
+        GeminiAPIError,
+        generate_note_quiz,
+        run_general_chat,
+        run_grounded_notes_qa,
+        stream_general_chat,
+        verify_api_key,
+    )
+    from retrieval import (
+        build_local_grounded_answer,
+        build_local_quiz,
+        chunk_note_content,
+        is_referential_followup,
+        sample_substantive_passages,
+        select_study_passages,
+    )
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DIST_DIR = ROOT_DIR / "dist"
