@@ -8,6 +8,12 @@ const app = defineApp();
 app.use(auth);
 app.use(authPassword);
 app.use(authUsername);
-app.use(authGoogle, { httpPrefix: '/oauth/google' });
+app.use(authGoogle, {
+  httpPrefix: '/oauth/google',
+  env: {
+    CLIENT_ID: (app as any).env.AUTH_GOOGLE_CLIENT_ID,
+    CLIENT_SECRET: (app as any).env.AUTH_GOOGLE_CLIENT_SECRET,
+  },
+});
 
 export default app;
