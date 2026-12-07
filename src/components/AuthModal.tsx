@@ -5,7 +5,8 @@ import {
   useSignUpWithUsernamePassword,
 } from '@convex-dev/auth/methods/username-password/react';
 import { useSignInWithGoogle } from '@convex-dev/auth/methods/google/react';
-import { Lock, Sparkles, User, X } from 'lucide-react';
+import { Lock, User, X } from 'lucide-react';
+import { ShynLogo } from './ShynLogo';
 
 interface AuthModalProps {
   open: boolean;
@@ -117,7 +118,7 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
       <div className="dialog-header">
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <span className="brand-avatar" aria-hidden="true">
-            <Sparkles size={13} />
+            <ShynLogo variant="mark" />
           </span>
           <h2 id="auth-dialog-title">
             {flow === 'signIn' ? 'Sign in to ShynGPT' : 'Create your ShynGPT account'}

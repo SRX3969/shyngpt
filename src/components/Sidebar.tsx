@@ -8,12 +8,12 @@ import {
   PanelLeftOpen,
   Search,
   Settings,
-  Sparkles,
   SquarePen,
   Trash2,
   X,
 } from 'lucide-react';
 import { AppMode, ChatThread, NoteDocument } from '../types';
+import { ShynLogo } from './ShynLogo';
 
 export interface SidebarViewer {
   id: string;
@@ -127,7 +127,7 @@ export function Sidebar({
             aria-label="ShynGPT Home"
           >
             <span className="brand-avatar" aria-hidden="true">
-              <Sparkles size={14} />
+              <ShynLogo variant="mark" />
             </span>
             <span className="brand-label">ShynGPT</span>
           </button>

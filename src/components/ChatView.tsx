@@ -23,6 +23,7 @@ import {
 import { AnswerStyle, ChatAttachment, ChatThread, StudyMessage } from '../types';
 import { ANSWER_STYLE_OPTIONS } from '../data/answerStyles';
 import { MessageContent } from './MessageContent';
+import { ShynLogo } from './ShynLogo';
 
 const MAX_UPLOAD_BYTES = 12 * 1024 * 1024;
 
@@ -308,15 +309,7 @@ export function ChatView({
         <div className="chat-container">
           {messages.length === 0 ? (
             <div className="empty-hero">
-              <div className="iris-orb-stage" aria-hidden="true">
-                <div className="iris-orb-aura" />
-                <div className="iris-orb-sphere">
-                  <div className="iris-orb-plasma" />
-                  <div className="iris-orb-swirl-a" />
-                  <div className="iris-orb-swirl-b" />
-                  <div className="iris-orb-glass-rim" />
-                </div>
-              </div>
+              <ShynLogo variant="hero" />
 
               <span className="hero-greeting">{getTimeGreeting()}</span>
               <h1 className="hero-headline">WHAT&apos;S ON YOUR MIND?</h1>
