@@ -1189,7 +1189,7 @@ export function App() {
             {!isAuthenticated ? (
               <button
                 type="button"
-                className="outline-btn"
+                className="outline-btn signin-btn"
                 onClick={() => setAuthOpen(true)}
                 title="Sign in to save chats forever"
               >
@@ -1213,15 +1213,6 @@ export function App() {
         {mode === 'chat' ? (
           <ChatView
             messages={activeThread?.messages || []}
-            recentThreads={threads.slice(0, 4)}
-            onSelectThread={(id) => {
-              setActiveThreadId(id);
-              setMode('chat');
-            }}
-            onOpenHistory={() => {
-              setSidebarCollapsed(false);
-              setSidebarOpen(true);
-            }}
             isLoading={chatLoading}
             isStreaming={chatStreaming}
             error={chatError}

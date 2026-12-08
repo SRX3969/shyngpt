@@ -853,24 +853,24 @@ dialog.app-dialog.auth-dialog {
 .hero-ambient-glow {
   position: absolute;
   left: 50%;
-  top: -140px;
+  top: -180px;
   transform: translateX(-50%);
-  width: min(920px, 120vw);
-  height: 420px;
+  width: min(1040px, 140vw);
+  height: 560px;
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(closest-side at 50% 35%, rgba(64, 110, 255, 0.36), transparent 100%),
-    radial-gradient(closest-side at 66% 42%, rgba(124, 72, 240, 0.24), transparent 100%),
-    radial-gradient(closest-side at 34% 44%, rgba(56, 189, 248, 0.16), transparent 100%);
+    radial-gradient(ellipse 60% 55% at 50% 34%, rgba(64, 110, 255, 0.34), transparent 76%),
+    radial-gradient(ellipse 45% 45% at 68% 40%, rgba(124, 72, 240, 0.22), transparent 74%),
+    radial-gradient(ellipse 45% 45% at 32% 40%, rgba(56, 189, 248, 0.14), transparent 74%);
 }
 
 :root[data-theme="light"] .hero-ambient-glow,
 :root:not([data-theme="dark"]) .hero-ambient-glow {
   background:
-    radial-gradient(closest-side at 50% 35%, rgba(47, 107, 255, 0.16), transparent 100%),
-    radial-gradient(closest-side at 66% 42%, rgba(90, 76, 245, 0.12), transparent 100%),
-    radial-gradient(closest-side at 34% 44%, rgba(56, 189, 248, 0.08), transparent 100%);
+    radial-gradient(ellipse 60% 55% at 50% 34%, rgba(47, 107, 255, 0.15), transparent 76%),
+    radial-gradient(ellipse 45% 45% at 68% 40%, rgba(90, 76, 245, 0.1), transparent 74%),
+    radial-gradient(ellipse 45% 45% at 32% 40%, rgba(56, 189, 248, 0.08), transparent 74%);
 }
 
 .drop-overlay {
@@ -905,7 +905,7 @@ dialog.app-dialog.auth-dialog {
   flex: 1;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 24px 16px 16px;
+  padding: 16px 16px 10px;
   position: relative;
   z-index: 1;
 }
@@ -915,26 +915,26 @@ dialog.app-dialog.auth-dialog {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
 }
 
 .empty-hero {
   max-width: 708px;
   width: 100%;
-  margin: 8px auto 0;
-  padding-top: 8px;
+  margin: 10px auto 0;
+  padding-top: 4px;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 /* Living SHYN Vortex Logo Cutout */
 .shyn-hero-logo {
   position: relative;
-  width: 132px;
-  height: 132px;
+  width: 112px;
+  height: 112px;
   margin: 0 0 2px;
   display: flex;
   align-items: center;
@@ -1211,19 +1211,19 @@ dialog.app-dialog.auth-dialog {
   width: 100%;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 10px;
+  gap: 8px;
+  margin-top: 8px;
 }
 
 .starter-card {
   text-align: left;
-  padding: 13px 14px;
+  padding: 10px 12px;
   border-radius: 12px;
   border: var(--space-1) solid var(--color-border-subtle);
   background: var(--color-surface-card);
   display: flex;
   align-items: flex-start;
-  gap: 11px;
+  gap: 10px;
 }
 
 .starter-card:hover:not(:disabled) {
@@ -1790,7 +1790,7 @@ dialog.app-dialog.auth-dialog {
 .composer-area {
   position: relative;
   flex-shrink: 0;
-  padding: 6px 16px calc(12px + env(safe-area-inset-bottom));
+  padding: 4px 16px calc(8px + env(safe-area-inset-bottom));
   background: var(--color-bg-primary);
   z-index: 2;
 }
@@ -1800,13 +1800,13 @@ dialog.app-dialog.auth-dialog {
   margin: 0 auto;
   border: 1.2px solid transparent;
   border-radius: 14px;
-  padding: 12px 14px;
+  padding: 8px 12px;
   background:
     linear-gradient(var(--color-surface-card), var(--color-surface-card)) padding-box,
     linear-gradient(125deg, #2F6BFF, #4B5BFF, #5A4CF5, #2F6BFF) border-box;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 6px;
   transition: box-shadow 0.2s ease;
 }
 
@@ -1903,15 +1903,16 @@ dialog.app-dialog.auth-dialog {
 .composer-textarea {
   width: 100%;
   height: auto;
-  min-block-size: 1.5lh;
-  max-block-size: 9lh;
+  min-block-size: 24px;
+  max-block-size: 132px;
   field-sizing: content;
   resize: none;
   border: 0;
   outline: none;
   background: transparent;
   font-size: var(--text-base);
-  line-height: var(--leading-normal);
+  line-height: 1.45;
+  padding: 2px 0;
 }
 
 @supports not (field-sizing: content) {
@@ -1946,13 +1947,20 @@ dialog.app-dialog.auth-dialog {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  flex-wrap: nowrap;
 }
 
 .composer-tools {
   display: flex;
   align-items: center;
   gap: 6px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.signin-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .composer-pill-btn {
@@ -3110,8 +3118,16 @@ dialog.app-dialog[open]::backdrop {
 @media (max-width: 640px) {
   .topbar {
     flex-wrap: wrap;
-    padding: 8px 10px;
+    padding: 6px 10px;
     gap: 6px;
+  }
+
+  .topbar-breadcrumbs,
+  .glass-status-pill,
+  .composer-disclaimer,
+  .hide-xs-text,
+  .starter-sub {
+    display: none;
   }
 
   .topbar-left {
@@ -3127,6 +3143,7 @@ dialog.app-dialog[open]::backdrop {
 
   .glass-mode-toggle {
     flex: 1;
+    min-width: 0;
     justify-content: center;
   }
 
@@ -3134,30 +3151,43 @@ dialog.app-dialog[open]::backdrop {
     flex: 1;
     justify-content: center;
     padding: 5px 6px;
+    font-size: 11.5px;
+  }
+
+  .signin-btn {
+    padding: 5px 9px;
+    font-size: 11.5px;
   }
 
   .empty-hero {
-    margin-top: 6px;
+    margin-top: 4px;
+    gap: 6px;
   }
 
-  .iris-orb-stage {
-    width: 96px;
-    height: 96px;
-    margin: -8px 0 -6px;
+  .shyn-hero-logo {
+    width: 90px;
+    height: 90px;
   }
 
-  .recent-tree-item {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
+  .starter-card {
+    padding: 9px 11px;
+    align-items: center;
   }
 
   .composer-area {
-    padding: 6px 10px calc(10px + env(safe-area-inset-bottom));
+    padding: 4px 10px calc(8px + env(safe-area-inset-bottom));
   }
 
   .composer-box {
-    padding: 10px 11px;
+    padding: 7px 10px;
+    gap: 5px;
+  }
+
+  .composer-pill-btn,
+  .composer-pill-select {
+    padding: 4px 8px;
+    font-size: 11.5px;
+    white-space: nowrap;
   }
 
   .pane-toolbar {

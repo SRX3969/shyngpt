@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowDown,
-  ArrowRight,
   ArrowUp,
   BookOpen,
   Check,
@@ -20,7 +19,7 @@ import {
   Square,
   X,
 } from 'lucide-react';
-import { AnswerStyle, ChatAttachment, ChatThread, StudyMessage } from '../types';
+import { AnswerStyle, ChatAttachment, StudyMessage } from '../types';
 import { ANSWER_STYLE_OPTIONS } from '../data/answerStyles';
 import { MessageContent } from './MessageContent';
 import { ShynLogo } from './ShynLogo';
@@ -29,9 +28,6 @@ const MAX_UPLOAD_BYTES = 12 * 1024 * 1024;
 
 interface ChatViewProps {
   messages: StudyMessage[];
-  recentThreads: ChatThread[];
-  onSelectThread: (id: string) => void;
-  onOpenHistory: () => void;
   isLoading: boolean;
   isStreaming: boolean;
   error: string | null;
@@ -83,17 +79,6 @@ function getTimeGreeting(): string {
   return 'Good Evening';
 }
 
-function formatRelativeTime(iso: string): string {
-  const diffMs = Date.now() - new Date(iso).getTime();
-  const mins = Math.max(1, Math.floor(diffMs / 60000));
-  if (mins < 60) return `${mins}m ago`;
-  const hrs = Math.floor(mins / 60);
-  if (hrs < 24) return `${hrs}h ago`;
-  const days = Math.floor(hrs / 24);
-  if (days < 7) return `${days}d ago`;
-  return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-}
-
 function formatFileMeta(att: ChatAttachment): string {
   if (att.kind === 'image') {
     if (att.size) {
@@ -118,9 +103,6 @@ function AttachmentIcon({ att }: { att: ChatAttachment }) {
 
 export function ChatView({
   messages,
-  recentThreads,
-  onSelectThread,
-  onOpenHistory,
   isLoading,
   isStreaming,
   error,
@@ -159,6 +141,14 @@ export function ChatView({
   };
 
   useEffect(() => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    if (messages.length === 0) {
+      el.scrollTo({ top: 0, behavior: 'auto' });
+      stickToBottomRef.current = true;
+      setShowScrollBottom(false);
+      return;
+    }
     if (stickToBottomRef.current) {
       scrollToBottom(isStreaming ? 'auto' : 'smooth');
     }
@@ -348,35 +338,6 @@ export function ChatView({
                   </button>
                 ))}
               </div>
-
-              {recentThreads.length > 0 ? (
-                <div className="recent-tree-wrap">
-                  <div className="recent-tree-header">
-                    <span>Recent Conversations</span>
-                  </div>
-                  <div className="recent-tree-list">
-                    {recentThreads.map((t) => (
-                      <button
-                        key={t.id}
-                        type="button"
-                        className="recent-tree-item"
-                        onClick={() => onSelectThread(t.id)}
-                      >
-                        <span className="recent-tree-q truncate">{t.title}</span>
-                        <span className="recent-tree-time">{formatRelativeTime(t.updatedAt)}</span>
-                      </button>
-                    ))}
-                  </div>
-                  <button
-                    type="button"
-                    className="recent-see-more"
-                    onClick={onOpenHistory}
-                  >
-                    <span>See More</span>
-                    <ArrowRight size={13} />
-                  </button>
-                </div>
-              ) : null}
             </div>
           ) : (
             messages.map((msg, idx) => (
@@ -682,7 +643,7 @@ export function ChatView({
                 title="Switch to Study Mode with citation proof & flashcards"
               >
                 <GraduationCap size={14} />
-                <span>Study mode</span>
+                <span>Study<span className="hide-xs-text"> mode</span></span>
               </button>
 
               <label htmlFor="chat-style-select" className="visually-hidden">
